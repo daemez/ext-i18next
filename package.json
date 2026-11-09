@@ -1,6 +1,6 @@
 {
     "name": "@daemez/ext-i18next",
-    "version": "2.1.0",
+    "version": "2.1.1",
     "description": "i18next for Ext JS",
     "sencha": {
         "name": "i18next",
@@ -11,7 +11,7 @@
         "creator": "Daemez Solucions, S.L.",
         "summary": "Ext JS i18next",
         "detailedDescription": "i18next for Ext JS locale for localization to a local language",
-        "version": "2.1.0",
+        "version": "2.1.1",
         "compatVersion": "1.0.0",
         "format": "1",
         "output": "${package.dir}/extjs/build",

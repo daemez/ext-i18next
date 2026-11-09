@@ -1,5 +1,30 @@
 # Changelog
 
+## [2.1.1] - 2026-11-09
+
+### Fixed
+- On a first load, or the first after a new `localeVersion` (nothing cached yet), Ext JS texts
+  showed their keys until the page was loaded again: `panel.ok` on a message box's buttons, the grid
+  menus, the filter bar operators, the date picker, a field's required message. The overrides read
+  their texts when their file runs, and `initAsync: false` loads the translations inside `init()`
+  only from backends that answer at once; the HTTP fallback never did. The fallback behind the
+  LocalStorage cache is now `src/sync-http-backend.js`, a synchronous request, so `init()` returns
+  with every translation in. Browsers warn that a synchronous request on the main thread is
+  deprecated; it happens only on a cache miss.
+
+### Changed
+- The default fallback takes `loadPath` and `queryStringParams`, and refuses a language or namespace
+  that is not a plain code (letters, digits, `-`, `_`) instead of putting it into the URL.
+  i18next-http-backend is still exported as `HTTPBackend`, for whoever needs its other options in
+  `backend.backends`.
+
+### Security
+- i18next-http-backend is now `^4.0.10`: fixes
+  [GHSA-3cmx-xjww-583x](https://github.com/advisories/GHSA-3cmx-xjww-583x), query-parameter
+  injection through `&` and `=` in `lng` when `{{lng}}` is in the query string, and
+  [GHSA-9jhj-wvmw-cfx5](https://github.com/advisories/GHSA-9jhj-wvmw-cfx5), a namespace starting
+  with `/` forming a protocol-relative URL. The previous range allowed 4.0.2, which has both.
+
 ## [2.1.0] - 2026-10-12
 
 ### Changed
