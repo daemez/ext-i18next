@@ -13,6 +13,8 @@ LanguageDetector = interop(require('i18next-browser-languagedetector'));
 Backend = interop(require('i18next-chained-backend'));
 LocalStorageBackend = interop(require('i18next-localstorage-backend'));
 HTTPBackend = interop(require('i18next-http-backend'));
+// The fallback behind the cache: synchronous, so the overrides find every text (see the file)
+SyncHttpBackend = require('./sync-http-backend.js');
 
 const _defaults = require('./utils.js').defaults;
 
@@ -31,7 +33,7 @@ const getDefaults = () => {
         backend: {
             backends: [
                 LocalStorageBackend, // primary
-                HTTPBackend // fallback
+                SyncHttpBackend // fallback
             ],
             backendOptions: [
                 {

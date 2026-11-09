@@ -7,7 +7,7 @@ Provides translated ExtJS framework strings (dates, validators, grid menus, dial
 ## Features
 
 - Runtime language switching (no rebuild required)
-- Chained backend: LocalStorage cache with HTTP fallback
+- Chained backend: LocalStorage cache with a synchronous HTTP fallback
 - Pre-built translations for **English**, **Spanish**, **Catalan**, **French** and **Portuguese**
 - All ExtJS modern toolkit components covered (40+ overrides)
 - Easy to add new languages — just add a JSON file
@@ -144,7 +144,7 @@ Checks that all locale files have identical key structure and no empty values.
 1. **`index.js`** initializes i18next with chained backends (LocalStorage + HTTP) and language detection
 2. **`ext-locale-i18next.js`** sets up `Ext.Date` and `Ext.util.Format` with translated values
 3. **Individual override files** (one per ExtJS component) apply translations using `i18next.t('extjs:...')` calls at class definition time
-4. The `initImmediate: false` option ensures translations are loaded synchronously before ExtJS processes the overrides
+4. `initAsync: false` loads the translations inside `init()`, before Ext JS runs the overrides. That holds only if every backend answers at once: the LocalStorage cache does, and on a miss (a first load, or a new `localeVersion`) so does the HTTP fallback, `sync-http-backend.js`, a synchronous request. The browser warns that a synchronous request on the main thread is deprecated; it happens only on a miss. The fallback takes `loadPath` and `queryStringParams`; i18next-http-backend stays exported as `HTTPBackend` for whoever configures it
 
 ## Available overrides
 

@@ -16,6 +16,7 @@ module.exports = [
                 Backend: 'writable',
                 LocalStorageBackend: 'writable',
                 HTTPBackend: 'writable',
+                SyncHttpBackend: 'writable',
                 _defaults: 'writable'
             }
         },
