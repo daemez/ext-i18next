@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.2.0] - 2027-01-01
+
+### Changed
+- Times show their seconds in English, French and Portuguese, as they did in Spanish and Catalan:
+  `Ext.Date.defaultTimeFormat` is `h:i:s a` in English and `H:i:s` in the others, and
+  `Ext.Date.defaultFullFormat` follows it. Two events seconds apart no longer read the same. A time
+  takes more room: a grid column of a fixed width may need more, above all in English. For the old
+  text, give the column or field its own `format`.
+
 ## [2.1.1] - 2026-11-09
 
 ### Fixed
